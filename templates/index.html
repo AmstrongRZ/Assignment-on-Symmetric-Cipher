@@ -1,0 +1,12 @@
+{% extends 'shared.html' %}
+{% block title %}Beranda - SecureXchange{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>Secure File Exchange System</h1>
+  <p>Upload, simpan, dan bagikan laporan keuangan secara terenkripsi menggunakan AES, DES, atau RC4.</p>
+  <div class="actions">
+    <a href="{% if session.get('user_id') %}{{ url_for('dashboard') }}{% else %}{{ url_for('register') }}{% endif %}" class="btn btn-primary">Mulai</a>
+    <a href="{{ url_for('login') }}" class="btn">Sudah punya akun?</a>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,87 @@
+{% extends 'shared.html' %}
+{% block title %}Dashboard - SecureXchange{% endblock %}
+{% block content %}
+<h2>Halo, {{ session['username'] }}</h2>
+<div class="actions"><a href="{{ url_for('upload') }}" class="btn btn-primary">Upload Baru</a></div>
+
+<div class="grid-2">
+  <section class="card">
+    <h3>File Saya</h3>
+    <table class="table">
+      <thead>
+        <tr><th>Nama</th><th>Algoritma</th><th>Mode</th><th>Ukuran</th><th>Aksi</th></tr>
+      </thead>
+      <tbody>
+        {% for f in own_files %}
+        <tr>
+          <td>{{ f['filename_original'] }}</td>
+          <td>{{ f['algorithm'] }}</td>
+          <td>{{ f['mode'] or 'STREAM' }}</td>
+          <td>{{ f['size_cipher'] }} B</td>
+          <td>
+            <form action="{{ url_for('share') }}" method="post" class="inline">
+              <input type="hidden" name="file_id" value="{{ f['id'] }}">
+              <input type="text" name="username" placeholder="username penerima" required>
+              <button class="btn" type="submit">Share</button>
+            </form>
+            <a class="btn" href="{{ url_for('decrypt_view', file_id=f['id']) }}">Decrypt/Download</a>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5">Belum ada file.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h3>File Dibagikan ke Saya</h3>
+    <table class="table">
+      <thead>
+        <tr><th>Nama</th><th>Algoritma</th><th>Mode</th><th>Ukuran</th><th>Aksi</th></tr>
+      </thead>
+      <tbody>
+        {% for f in shared_files %}
+        <tr>
+          <td>{{ f['filename_original'] }}</td>
+          <td>{{ f['algorithm'] }}</td>
+          <td>{{ f['mode'] or 'STREAM' }}</td>
+          <td>{{ f['size_cipher'] }} B</td>
+          <td>
+            <a class="btn" href="{{ url_for('decrypt_view', file_id=f['id']) }}">Decrypt/Download</a>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5">Tidak ada file dibagikan.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+</div>
+
+<section class="card">
+  <h3>Perbandingan Performa</h3>
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Algoritma</th><th>Mode</th><th>Operasi</th><th>Rata-rata Waktu (ms)</th><th>Rata-rata Size In</th><th>Rata-rata Size Out</th><th>N</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in stats %}
+      <tr>
+        <td>{{ row['algorithm'] }}</td>
+        <td>{{ row['mode'] }}</td>
+        <td>{{ row['operation'] }}</td>
+        <td>{{ '%.2f'|format(row['avg_time_ms'] or 0) }}</td>
+        <td>{{ row['avg_size_in'] or 0 }}</td>
+        <td>{{ row['avg_size_out'] or 0 }}</td>
+        <td>{{ row['n'] }}</td>
+      </tr>
+      {% else %}
+      <tr><td colspan="7">Belum ada data performa. Upload & decrypt untuk melihat perbandingan.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

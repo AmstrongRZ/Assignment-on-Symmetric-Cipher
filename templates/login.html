@@ -1,0 +1,17 @@
+{% extends 'shared.html' %}
+{% block title %}Login - SecureXchange{% endblock %}
+{% block content %}
+<h2>Login</h2>
+<form method="post" class="card form">
+  <label>Username
+    <input type="text" name="username" required>
+  </label>
+  <label>Password
+    <input type="password" name="password" required>
+  </label>
+  <label>Passphrase Enkripsi (kunci sesi)
+    <input type="password" name="passphrase" required>
+  </label>
+  <button class="btn btn-primary" type="submit">Masuk</button>
+</form>
+{% endblock %}

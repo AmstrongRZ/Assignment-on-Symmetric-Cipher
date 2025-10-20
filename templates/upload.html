@@ -1,0 +1,29 @@
+{% extends 'shared.html' %}
+{% block title %}Upload - SecureXchange{% endblock %}
+{% block content %}
+<h2>Upload & Encrypt</h2>
+<form method="post" class="card form" enctype="multipart/form-data">
+  <label>Pilih File (Excel/Gambar)
+    <input type="file" name="file" accept=".xlsx,.xls,image/*" required>
+  </label>
+  <div class="grid-2">
+    <label>Algoritma
+      <select name="algorithm">
+        <option value="AES">AES</option>
+        <option value="DES">DES</option>
+        <option value="RC4">RC4</option>
+      </select>
+    </label>
+    <label>Mode (non-ECB)
+      <select name="mode">
+        <option value="CBC">CBC</option>
+        <option value="CFB">CFB</option>
+        <option value="OFB">OFB</option>
+        <option value="CTR">CTR</option>
+      </select>
+      <small>Untuk RC4, mode diabaikan</small>
+    </label>
+  </div>
+  <button class="btn btn-primary" type="submit">Encrypt & Upload</button>
+</form>
+{% endblock %}
